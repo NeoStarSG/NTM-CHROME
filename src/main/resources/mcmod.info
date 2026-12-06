@@ -1,0 +1,14 @@
+[{
+  "modid": "ntmcp",
+  "name": "NTM Chrome",
+  "description": "Система киберипмплантов для NTM",
+  "version": "${version}",
+  "mcversion": "1.7.10",
+  "url": "",
+  "updateUrl": "",
+  "authorList": ["Neutron Star"],
+  "credits": "HBM's Nuclear Tech Mod as base dependency",
+  "logoFile": "",
+  "screenshots": [],
+  "dependencies": ["hbm"]
+}]

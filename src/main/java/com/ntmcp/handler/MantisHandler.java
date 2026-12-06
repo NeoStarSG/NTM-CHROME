@@ -1,0 +1,30 @@
+package com.ntmcp.handler;
+
+import com.ntmcp.mantis.MantisCombatHandler;
+import com.ntmcp.mantis.MantisManager;
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.gameevent.PlayerEvent;
+import cpw.mods.fml.common.gameevent.TickEvent;
+import net.minecraftforge.common.MinecraftForge;
+
+/** Сервер: следит за клинками-богомолом (тик, выход игрока). */
+public class MantisHandler {
+
+    public MantisHandler() {
+        // Бой клинков и запрет предметов живут на другой шине событий (Forge). Подключаем их здесь,
+        // чтобы не менять главный файл мода CyberpunkNTM.java.
+        MinecraftForge.EVENT_BUS.register(new MantisCombatHandler());
+    }
+
+    @SubscribeEvent
+    public void onServerTick(TickEvent.ServerTickEvent e) {
+        if (e.phase == TickEvent.Phase.END) {
+            MantisManager.tick();
+        }
+    }
+
+    @SubscribeEvent
+    public void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
+        MantisManager.onLogout(e.player);
+    }
+}

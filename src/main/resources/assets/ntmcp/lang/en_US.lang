@@ -1,0 +1,37 @@
+itemGroup.ntmcp=NTM Chrome
+
+item.kiroshi_optics.name=Kiroshi Optics
+item.mantis_blades.name=Mantis Blades
+item.sandevistan_militech.name=Sandevistan (Militech)
+
+key.ntmcp.implants=Open Implants
+key.ntmcp.os_ability=Use OS Implant
+key.ntmcp.mantis=Extend / Retract Mantis Blades
+key.ntmcp.zoom=Zoom (hold)
+key.categories.ntmcp=NTM Chrome
+
+ntmcp.slot.frontal_cortex=Frontal Cortex
+ntmcp.slot.operating_system=Operating System
+ntmcp.slot.arms=Arms
+ntmcp.slot.face=Face
+ntmcp.slot.skeleton=Skeleton
+ntmcp.slot.hands=Hands
+ntmcp.slot.nervous=Nervous System
+ntmcp.slot.circulatory=Circulatory System
+ntmcp.slot.integumentary=Integumentary System
+ntmcp.slot.legs=Legs
+ntmcp.slot.right=R
+ntmcp.slot.left=L
+
+ntmcp.gui.implants=Implants
+ntmcp.gui.humanity=Humanity
+
+ntmcp.tooltip.humanity_cost=Humanity cost: %s
+
+ntmcp.hud.zoom=Zoom: %sx
+
+ntmcp.sandevistan.cooldown=Sandevistan is recharging: %ss
+ntmcp.hud.sandevistan.active=Sandevistan: %ss
+ntmcp.hud.sandevistan.cooldown=Sandevistan: recharging %ss
+ntmcp.hud.sandevistan.ready=Sandevistan: ready
+ntmcp.tooltip.mantis_side=Right arm slot: right blade, left arm slot: left blade

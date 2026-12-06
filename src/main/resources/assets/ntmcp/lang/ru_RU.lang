@@ -1,0 +1,37 @@
+itemGroup.ntmcp=NTM Chrome
+
+item.kiroshi_optics.name=Оптика Kiroshi
+item.mantis_blades.name=Клинки богомола
+item.sandevistan_militech.name=Сандевистан (Militech)
+
+key.ntmcp.implants=Открыть импланты
+key.ntmcp.os_ability=Активировать имплант ОС
+key.ntmcp.mantis=Выдвинуть / убрать клинки богомола
+key.ntmcp.zoom=Зум (удерживать)
+key.categories.ntmcp=NTM Chrome
+
+ntmcp.slot.frontal_cortex=Лобная кора
+ntmcp.slot.operating_system=Операционная система
+ntmcp.slot.arms=Руки
+ntmcp.slot.face=Лицо
+ntmcp.slot.skeleton=Скелет
+ntmcp.slot.hands=Кисти
+ntmcp.slot.nervous=Нервная система
+ntmcp.slot.circulatory=Кровеносная система
+ntmcp.slot.integumentary=Кожный покров
+ntmcp.slot.legs=Ноги
+ntmcp.slot.right=П
+ntmcp.slot.left=Л
+
+ntmcp.gui.implants=Импланты
+ntmcp.gui.humanity=Человечность
+
+ntmcp.tooltip.humanity_cost=Цена человечности: %s
+
+ntmcp.hud.zoom=Зум: %sx
+
+ntmcp.sandevistan.cooldown=Сандевистан перезаряжается: %sс
+ntmcp.hud.sandevistan.active=Сандевистан: %sс
+ntmcp.hud.sandevistan.cooldown=Сандевистан: перезарядка %sс
+ntmcp.hud.sandevistan.ready=Сандевистан: готов
+ntmcp.tooltip.mantis_side=Правый слот рук: правый клинок, левый слот: левый клинок
