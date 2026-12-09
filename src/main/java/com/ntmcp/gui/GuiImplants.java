@@ -6,6 +6,7 @@ import com.ntmcp.implant.ImplantType;
 import com.ntmcp.proxy.ClientProxy;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.inventory.Slot;
@@ -60,6 +61,16 @@ public class GuiImplants extends GuiContainer {
     private int blockH;       // высота одного ряда категорий
     private int invLeft, invTop;
 
+    // ---- Анимация открытия (полсекунды) ----
+    private static final long OPEN_MS = 500L; // сколько длится анимация
+    private static final int SLIDE_X = 70;    // с какого расстояния выезжают слоты по бокам
+    private static final int SLIDE_Y = 40;    // с какого расстояния поднимается инвентарь снизу
+
+    private final long openStart = Minecraft.getSystemTime();
+    private float anim = 0F;                  // ход анимации: 0 = только открыли, 1 = закончена
+    private int[] baseX = new int[0];         // настоящие позиции слотов (без смещения анимации)
+    private int[] baseY = new int[0];
+
     public GuiImplants(ContainerImplants container) {
         super(container);
         this.container = container;
@@ -108,7 +119,9 @@ public class GuiImplants extends GuiContainer {
             int boxY = blocksTop + t.getRow() * blockH + TITLE_H;
             int n = t.getSlotCount();
             for (int k = 0; k < n; k++) {
-                int boxX = t.isLeftColumn() ? leftEdge - (n - k) * P : rightStart + k * P;
+                // Слоты рук отзеркалены: правый слот ("П") стоит справа, левый ("Л") слева
+                int pos = (t == ImplantType.ARMS && n == 2) ? (n - 1 - k) : k;
+                int boxX = t.isLeftColumn() ? leftEdge - (n - pos) * P : rightStart + pos * P;
                 Slot slot = (Slot) slots.get(t.getFirstSlot() + k);
                 slot.xDisplayPosition = boxX + 1;
                 slot.yDisplayPosition = boxY + 1;
@@ -128,6 +141,72 @@ public class GuiImplants extends GuiContainer {
             slot.xDisplayPosition = invLeft + col * P + 1;
             slot.yDisplayPosition = invTop + 3 * P + 4 + 1;
         }
+
+        // Запоминаем настоящие позиции: во время анимации слоты временно смещаются, потом возвращаются сюда
+        baseX = new int[slots.size()];
+        baseY = new int[slots.size()];
+        for (int i = 0; i < slots.size(); i++) {
+            Slot saved = (Slot) slots.get(i);
+            baseX[i] = saved.xDisplayPosition;
+            baseY[i] = saved.yDisplayPosition;
+        }
+    }
+
+    /** На сколько сейчас смещены боковые элементы (0, когда анимация закончилась). */
+    private int slideX() {
+        return (int) ((1F - anim) * SLIDE_X);
+    }
+
+    private int slideY() {
+        return (int) ((1F - anim) * SLIDE_Y);
+    }
+
+    /** Каждый кадр: считаем ход анимации и сдвигаем слоты. Слоты слева выезжают слева, справа справа, инвентарь снизу. */
+    @Override
+    public void drawScreen(int mouseX, int mouseY, float partialTicks) {
+        float p = Math.min(1F, (Minecraft.getSystemTime() - openStart) / (float) OPEN_MS);
+        float rest = 1F - p;
+        anim = 1F - rest * rest * rest; // быстрый старт и плавная остановка
+        applySlide();
+        super.drawScreen(mouseX, mouseY, partialTicks);
+    }
+
+    private void applySlide() {
+        List slots = this.inventorySlots.inventorySlots;
+        if (baseX.length != slots.size()) return;
+        int sx = slideX();
+        int sy = slideY();
+        for (int i = 0; i < slots.size(); i++) {
+            Slot s = (Slot) slots.get(i);
+            if (i < ImplantType.TOTAL_SLOTS) {
+                s.xDisplayPosition = baseX[i] + (ImplantType.forSlot(i).isLeftColumn() ? -sx : sx);
+                s.yDisplayPosition = baseY[i];
+            } else {
+                s.xDisplayPosition = baseX[i];
+                s.yDisplayPosition = baseY[i] + sy;
+            }
+        }
+    }
+
+    /** Поверх всего во время анимации: затемнение, которое уходит, и циановая линия сканирования сверху вниз. */
+    @Override
+    protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
+        if (anim >= 1F) return;
+        boolean light = GL11.glIsEnabled(GL11.GL_LIGHTING);
+        boolean depth = GL11.glIsEnabled(GL11.GL_DEPTH_TEST);
+        GL11.glDisable(GL11.GL_LIGHTING);
+        GL11.glDisable(GL11.GL_DEPTH_TEST);
+
+        int alpha = (int) (255F * (1F - anim));
+        if (alpha > 0) {
+            drawRect(0, 0, this.width, this.height, alpha << 24);
+        }
+        int y = (int) (anim * this.height);
+        drawGradientRect(0, Math.max(0, y - 30), this.width, y, 0x0000FFFF, 0x5500FFFF); // шлейф за линией
+        drawRect(0, y, this.width, y + 1, CYAN);
+
+        if (light) GL11.glEnable(GL11.GL_LIGHTING);
+        if (depth) GL11.glEnable(GL11.GL_DEPTH_TEST);
     }
 
     @Override
@@ -141,7 +220,7 @@ public class GuiImplants extends GuiContainer {
         drawImage(bgX, bgY, bgW, bgH);
 
         // 2. Подложка под инвентарь игрока
-        drawRect(invLeft - 6, invTop - 6, invLeft + 9 * P + 6, invTop + INV_H + 4, 0x99000000);
+        drawRect(invLeft - 6, invTop - 6 + slideY(), invLeft + 9 * P + 6, invTop + INV_H + 4 + slideY(), 0x99000000);
 
         // 3. Рамки слотов
         List slots = this.inventorySlots.inventorySlots;
@@ -164,7 +243,7 @@ public class GuiImplants extends GuiContainer {
             String title = StatCollector.translateToLocal(t.getLangKey());
             int tw = this.fontRendererObj.getStringWidth(title);
             int ty = blocksTop + t.getRow() * blockH;
-            int tx = t.isLeftColumn() ? leftEdge - tw : rightStart;
+            int tx = t.isLeftColumn() ? leftEdge - tw - slideX() : rightStart + slideX();
             drawRect(tx - 2, ty, tx + tw + 2, ty + 10, LABEL_BACK);
             this.fontRendererObj.drawString(title, tx, ty + 1, TEXT_TITLE);
 
@@ -185,6 +264,7 @@ public class GuiImplants extends GuiContainer {
 
     private void drawBars() {
         CyberPlayerProperties p = this.container.getProps();
+        int sx = slideX(); // смещение полосок во время анимации
         int barTop = 28;
         int barBottom = this.height - 10;
         int barHeight = barBottom - barTop;
@@ -193,20 +273,20 @@ public class GuiImplants extends GuiContainer {
         int installed = p.getInstalledCount();
         String leftLabel = StatCollector.translateToLocal("ntmcp.gui.implants");
         String leftValue = installed + " / " + ImplantType.TOTAL_SLOTS;
-        this.fontRendererObj.drawString(leftLabel, 6, 4, TEXT_TITLE);
-        this.fontRendererObj.drawString(leftValue, 6, 15, CYAN);
-        drawBar(8, barTop, barBottom);
+        this.fontRendererObj.drawString(leftLabel, 6 - sx, 4, TEXT_TITLE);
+        this.fontRendererObj.drawString(leftValue, 6 - sx, 15, CYAN);
+        drawBar(8 - sx, barTop, barBottom);
         int fill = (int) (barHeight * (installed / (float) ImplantType.TOTAL_SLOTS));
-        drawRect(8, barBottom - fill, 8 + BAR_W, barBottom, RED);
+        drawRect(8 - sx, barBottom - fill, 8 - sx + BAR_W, barBottom, RED);
 
         // Правая: человечность (циан), красным сверху — часть, "отданная" имплантам
         float hum = p.getHumanity();
         float max = p.getMaxHumanity();
         String rightLabel = StatCollector.translateToLocal("ntmcp.gui.humanity");
         String rightValue = Math.round(hum) + " / " + Math.round(max);
-        this.fontRendererObj.drawString(rightLabel, this.width - 6 - this.fontRendererObj.getStringWidth(rightLabel), 4, TEXT_TITLE);
-        this.fontRendererObj.drawString(rightValue, this.width - 6 - this.fontRendererObj.getStringWidth(rightValue), 15, CYAN);
-        int rx = this.width - 8 - BAR_W;
+        this.fontRendererObj.drawString(rightLabel, this.width - 6 + sx - this.fontRendererObj.getStringWidth(rightLabel), 4, TEXT_TITLE);
+        this.fontRendererObj.drawString(rightValue, this.width - 6 + sx - this.fontRendererObj.getStringWidth(rightValue), 15, CYAN);
+        int rx = this.width - 8 + sx - BAR_W;
         drawBar(rx, barTop, barBottom);
         int locked = (int) (barHeight * (1F - max / CyberPlayerProperties.BASE_HUMANITY));
         drawRect(rx, barTop, rx + BAR_W, barTop + locked, RED_DIM);

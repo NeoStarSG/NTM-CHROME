@@ -33,6 +33,11 @@ public class MantisThirdPerson {
     private int hiddenIndex;
     private ItemStack hiddenStack;
 
+    // Взмах руки, который мы на время рисования обнуляем (чтобы рука не махала при ударе клинками)
+    private EntityPlayer swingOwner;
+    private float savedSwing;
+    private float savedPrevSwing;
+
     /**
      * Перед рисованием игрока: вытягиваем руки вперёд (поза "лук") и прячем предмет из руки.
      * Приоритет самый низкий, чтобы сработать после всех остальных модов (если кто-то отменит рисование,
@@ -42,6 +47,7 @@ public class MantisThirdPerson {
     public void onPre(RenderPlayerEvent.Pre e) {
         if (!MantisClient.isShown(e.entityPlayer)) return;
         hideHeldItem(e.entityPlayer);
+        suppressSwing(e.entityPlayer);
         RenderPlayer r = e.renderer;
         r.modelBipedMain.aimedBow = true;
         r.modelArmorChestplate.aimedBow = true; // чтобы броня повторяла позу
@@ -58,9 +64,23 @@ public class MantisThirdPerson {
         p.inventory.mainInventory[idx] = null;
     }
 
-    /** Возвращаем предмет на место сразу после рисования. */
+    /** Обнуляем взмах руки на время рисования: при ударе клинки играют свою анимацию, а сама рука не машет. */
+    private void suppressSwing(EntityPlayer p) {
+        swingOwner = p;
+        savedSwing = p.swingProgress;
+        savedPrevSwing = p.prevSwingProgress;
+        p.swingProgress = 0F;
+        p.prevSwingProgress = 0F;
+    }
+
+    /** Возвращаем предмет и взмах на место сразу после рисования. */
     @SubscribeEvent
     public void onPost(RenderPlayerEvent.Post e) {
+        if (swingOwner != null) {
+            swingOwner.swingProgress = savedSwing;
+            swingOwner.prevSwingProgress = savedPrevSwing;
+            swingOwner = null;
+        }
         if (hiddenOwner != null) {
             hiddenOwner.inventory.mainInventory[hiddenIndex] = hiddenStack;
             hiddenOwner = null;

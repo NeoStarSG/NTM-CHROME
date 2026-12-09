@@ -83,9 +83,8 @@ public class MantisItemRenderer extends ItemRenderer {
         RenderPlayer renderPlayer = (RenderPlayer) RenderManager.instance.getEntityRenderObject(player);
 
         int sides = MantisClient.sides(player); // на каких руках стоят клинки
-        boolean swingRight = MantisClient.swingRight(player);
-        if ((sides & 1) != 0) drawArm(player, renderPlayer, partialTicks, 1, swingRight);   // правая
-        if ((sides & 2) != 0) drawArm(player, renderPlayer, partialTicks, -1, !swingRight); // левая
+        if ((sides & 1) != 0) drawArm(player, renderPlayer, partialTicks, 1);   // правая
+        if ((sides & 2) != 0) drawArm(player, renderPlayer, partialTicks, -1);  // левая
 
         GL11.glDisable(GL12.GL_RESCALE_NORMAL);
         RenderHelper.disableStandardItemLighting();
@@ -96,10 +95,11 @@ public class MantisItemRenderer extends ItemRenderer {
      * Позиция и повороты скопированы из ванильного кода пустой руки. Для левой руки все смещения по X
      * и повороты вокруг осей Y и Z взяты с обратным знаком, это и есть зеркальное отражение позы.
      */
-    private void drawArm(EntityClientPlayerMP p, RenderPlayer renderPlayer, float pt, int side, boolean swinging) {
+    private void drawArm(EntityClientPlayerMP p, RenderPlayer renderPlayer, float pt, int side) {
         float s = side;
-        // Взмах руки (ванильный) двигает только ту руку, которая бьёт
-        float swing = swinging ? p.getSwingProgress(pt) : 0F;
+        // Ванильный взмах руки отключён: при ударе рука стоит на месте, играет только анимация клинков.
+        // (Чтобы вернуть взмах, замени 0F на p.getSwingProgress(pt).)
+        float swing = 0F;
         float a = MathHelper.sin(swing * (float) Math.PI);
         float b = MathHelper.sin(MathHelper.sqrt_float(swing) * (float) Math.PI);
         float c = MathHelper.sin(swing * swing * (float) Math.PI);

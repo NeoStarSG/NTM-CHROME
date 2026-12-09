@@ -1,5 +1,6 @@
 package com.ntmcp.mantis;
 
+import com.ntmcp.compat.NtmCompat;
 import com.ntmcp.core.CyberPlayerProperties;
 import com.ntmcp.implant.ImplantType;
 import com.ntmcp.implant.ModImplants;
@@ -10,9 +11,9 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.MinecraftServer;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Серверная часть клинков-богомола: у кого они сейчас выдвинуты и на каких руках.
@@ -27,7 +28,7 @@ public class MantisManager {
     public static final int LEFT = 2;
 
     /** Игроки с выдвинутыми клинками -> на каких руках (маска RIGHT | LEFT). */
-    private static final Map<UUID, Integer> EXTENDED = new HashMap<UUID, Integer>();
+    private static final Map<UUID, Integer> EXTENDED = new ConcurrentHashMap<UUID, Integer>(); // читается и из сетевого потока (фильтр клавиш NTM)
 
     private static boolean isMantis(ItemStack s) {
         return s != null && s.getItem() == ModImplants.mantisBlades;
@@ -57,7 +58,14 @@ public class MantisManager {
         int sides = sidesOf(p);
         if (sides == 0 || p.getHealth() <= 0F) return;
         EXTENDED.put(p.getUniqueID(), sides);
+        NtmCompat.releaseGunKeys(p); // если зажата стрельба из NTM, отпускаем
         broadcast(p, true, sides);
+    }
+
+    /** На каких руках у игрока сейчас выдвинуты клинки (маска RIGHT | LEFT), 0 если не выдвинуты. */
+    public static int extendedSides(EntityPlayer p) {
+        Integer sides = EXTENDED.get(p.getUniqueID());
+        return sides == null ? 0 : sides;
     }
 
     /** Выдвинуты ли сейчас клинки у этого игрока (по данным сервера). */

@@ -1,5 +1,6 @@
 package com.ntmcp.handler;
 
+import com.ntmcp.compat.NtmCompat;
 import com.ntmcp.mantis.MantisCombatHandler;
 import com.ntmcp.mantis.MantisManager;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -16,9 +17,16 @@ public class MantisHandler {
         MinecraftForge.EVENT_BUS.register(new MantisCombatHandler());
     }
 
+    private boolean ntmHooked;
+
     @SubscribeEvent
     public void onServerTick(TickEvent.ServerTickEvent e) {
+        if (!ntmHooked) {
+            ntmHooked = true;
+            NtmCompat.installKeybindFilter(); // блокировка оружия NTM, пока клинки выдвинуты
+        }
         if (e.phase == TickEvent.Phase.END) {
+            MantisCombatHandler.processPending(); // вторые удары двойной атаки
             MantisManager.tick();
         }
     }

@@ -21,9 +21,6 @@ import java.util.concurrent.ConcurrentHashMap;
 @SideOnly(Side.CLIENT)
 public class MantisClient {
 
-    /** Чередовать удары правым и левым клинком. Поставь false, чтобы бить обоими сразу. */
-    public static final boolean ALTERNATE_ATTACK = true;
-
     private static class State {
         volatile boolean extended;
         volatile int sides;   // на каких руках клинки: бит 1 = правая, бит 2 = левая
@@ -95,21 +92,15 @@ public class MantisClient {
             attackRight = true;           // клинок только на правой руке
         } else if (sides == 2) {
             attackRight = false;          // только на левой
-        } else if (ALTERNATE_ATTACK) {
-            attackRight = !attackRight;   // два клинка: бьём по очереди
         } else {
-            attackBoth = true;            // два клинка: бьём сразу обоими
+            attackBoth = true;            // два клинка: бьют оба сразу
         }
         attackActive = true;
         attackTicks = 0F;
         prevAttackTicks = 0F;
     }
 
-    /** Какая рука делает ванильный взмах (двигается сама рука): бьющая, а без удара правая (или левая, если правой нет). */
-    public static boolean swingRight(EntityPlayer p) {
-        if (attackActive && !attackBoth) return attackRight;
-        return (sides(p) & 1) != 0 || sides(p) == 0;
-    }
+
 
     public static boolean isAttacking() {
         return attackActive;
