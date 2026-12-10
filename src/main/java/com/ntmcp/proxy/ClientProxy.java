@@ -17,6 +17,7 @@ public class ClientProxy extends CommonProxy {
 
     public static KeyBinding openImplants; // клавиша открытия интерфейса имплантов
     public static KeyBinding zoomKey;      // клавиша зума оптики Kiroshi (удерживать)
+    public static KeyBinding circulatoryKey; // клавиша активных имплантов кровеносной системы (Кровяной насос)
     public static KeyBinding mantisKey;    // клавиша выдвижения клинков-богомола
     public static KeyBinding osKey;        // клавиша импланта Операционной системы (Сандевистан, в будущем кибердеки)
 
@@ -28,11 +29,13 @@ public class ClientProxy extends CommonProxy {
         openImplants = new KeyBinding("key.ntmcp.implants", Keyboard.KEY_I, "key.categories.ntmcp");
         zoomKey = new KeyBinding("key.ntmcp.zoom", Keyboard.KEY_Z, "key.categories.ntmcp");
         mantisKey = new KeyBinding("key.ntmcp.mantis", Keyboard.KEY_B, "key.categories.ntmcp");
+        circulatoryKey = new KeyBinding("key.ntmcp.circulatory", Keyboard.KEY_G, "key.categories.ntmcp");
         osKey = new KeyBinding("key.ntmcp.os_ability", Keyboard.KEY_V, "key.categories.ntmcp");
         ClientRegistry.registerKeyBinding(openImplants);
         ClientRegistry.registerKeyBinding(zoomKey);
         ClientRegistry.registerKeyBinding(osKey);
         ClientRegistry.registerKeyBinding(mantisKey);
+        ClientRegistry.registerKeyBinding(circulatoryKey);
         FMLCommonHandler.instance().bus().register(new KeyInputHandler());
 
         // Клиентские события (зум, оверлей, приём данных): регистрируем на обеих шинах событий

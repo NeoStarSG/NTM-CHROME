@@ -37,6 +37,12 @@ public class ItemImplant extends Item {
      */
     public void onOsKey(EntityPlayerMP player, ItemStack stack) {}
 
+    /**
+     * Вызывается на сервере, когда игрок жмёт клавишу активных имплантов кровеносной системы (по умолчанию G)
+     * и этот имплант стоит в слоте кровеносной системы. Кровяной насос переопределяет этот метод.
+     */
+    public void onCirculatoryKey(EntityPlayerMP player, ItemStack stack) {}
+
     /** Подсказка при наведении на предмет: в какой слот ставится и сколько стоит. */
     @Override
     @SideOnly(Side.CLIENT)
@@ -47,5 +53,10 @@ public class ItemImplant extends Item {
                 : String.valueOf(humanityCost);
         list.add(EnumChatFormatting.AQUA + StatCollector.translateToLocal(type.getLangKey()));
         list.add(EnumChatFormatting.RED + StatCollector.translateToLocalFormatted("ntmcp.tooltip.humanity_cost", cost));
+        // Описание эффекта: строка item.<имя>.desc в lang-файле (если есть)
+        String descKey = getUnlocalizedName() + ".desc";
+        if (StatCollector.canTranslate(descKey)) {
+            list.add(EnumChatFormatting.GRAY + StatCollector.translateToLocal(descKey));
+        }
     }
 }

@@ -35,3 +35,27 @@ ntmcp.hud.sandevistan.active=Sandevistan: %ss
 ntmcp.hud.sandevistan.cooldown=Sandevistan: recharging %ss
 ntmcp.hud.sandevistan.ready=Sandevistan: ready
 ntmcp.tooltip.mantis_side=Right arm slot: right blade, left arm slot: left blade
+
+# --- Circulatory system ---
+item.adrenaline_booster.name=Adrenaline Booster
+item.adrenaline_booster.desc=Restores 4 food points after you kill a creature.
+item.bioconductor.name=Bioconductor
+item.bioconductor.desc=All implant cooldowns (including Sandevistan) are 20% shorter.
+item.biomonitor.name=Biomonitor
+item.biomonitor.desc=When health drops to 15%, instantly restores 50% health. Cooldown 180 s.
+item.bioplastic_vessels.name=Bioplastic Blood Vessels
+item.bioplastic_vessels.desc=Restore 1 health per second out of combat. Combat ends after 10 s without damage.
+item.blood_pump.name=Blood Pump
+item.blood_pump.desc=Active: press G to instantly restore 70% health. Cooldown 90 s.
+item.feedback_circuit.name=Feedback Circuit
+item.feedback_circuit.desc=Restores 6% health after you fire a fully drawn bow.
+item.microgenerator.name=Microgenerator
+item.microgenerator.desc=When health drops to 15%, shocks hostile creatures nearby for 40% of their health (max 60), ignoring armor. Cooldown 60 s.
+item.second_heart.name=Second Heart
+item.second_heart.desc=Fully restores health instead of dying. Cooldown 120 s. Void and /kill are not prevented.
+item.syn_lungs.name=Syn-Lungs
+item.syn_lungs.desc=Sprinting and jumping cost 20% less hunger.
+
+key.ntmcp.circulatory=Activate Circulatory Implant
+ntmcp.circ.triggered=%s: triggered
+ntmcp.circ.cooldown=%s: recharging, %s s left

@@ -1,5 +1,6 @@
 package com.ntmcp.sandevistan;
 
+import com.ntmcp.circulatory.CirculatoryManager;
 import com.ntmcp.core.CyberPlayerProperties;
 import com.ntmcp.implant.ModImplants;
 import com.ntmcp.network.PacketHandler;
@@ -62,7 +63,7 @@ public class SandevistanManager {
     private static void stop(EntityPlayer p, State s) {
         s.active = false;
         s.ticksLeft = 0;
-        s.cooldown = COOLDOWN_TICKS;
+        s.cooldown = Math.round(COOLDOWN_TICKS * CirculatoryManager.cooldownFactor(p)); // Биопроводник сокращает перезарядку
         broadcast(p, false, s.cooldown);
     }
 

@@ -28,6 +28,8 @@ public class PacketHandler {
         INSTANCE.registerMessage(ToggleMantisPacket.Handler.class, ToggleMantisPacket.class, packetId++, Side.SERVER);
         // Сервер -> клиент: у игрока клинки выдвинуты / убраны
         INSTANCE.registerMessage(MantisStatePacket.Handler.class, MantisStatePacket.class, packetId++, Side.CLIENT);
+        // Клиент -> сервер: нажата клавиша активных имплантов кровеносной системы
+        INSTANCE.registerMessage(ActivateCirculatoryPacket.Handler.class, ActivateCirculatoryPacket.class, packetId++, Side.SERVER);
     }
 
     /** Отправить игроку его актуальные данные (вызывать только на сервере). */

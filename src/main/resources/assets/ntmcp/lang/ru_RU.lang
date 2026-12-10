@@ -35,3 +35,27 @@ ntmcp.hud.sandevistan.active=Сандевистан: %sс
 ntmcp.hud.sandevistan.cooldown=Сандевистан: перезарядка %sс
 ntmcp.hud.sandevistan.ready=Сандевистан: готов
 ntmcp.tooltip.mantis_side=Правый слот рук: правый клинок, левый слот: левый клинок
+
+# --- Кровеносная система ---
+item.adrenaline_booster.name=Адреналиновый ускоритель
+item.adrenaline_booster.desc=После убийства существа восстанавливает 4 ед. сытости.
+item.bioconductor.name=Биопроводник
+item.bioconductor.desc=Все перезарядки имплантов (включая Сандевистан) короче на 20%.
+item.biomonitor.name=Биомонитор
+item.biomonitor.desc=Когда здоровье падает до 15%, мгновенно восстанавливает 50% здоровья. Перезарядка 180 с.
+item.bioplastic_vessels.name=Биопластиковые сосуды
+item.bioplastic_vessels.desc=Вне боя восстанавливают 1 ед. здоровья в секунду. Бой заканчивается через 10 с без урона.
+item.blood_pump.name=Кровяной насос
+item.blood_pump.desc=Активный: клавиша G мгновенно восстанавливает 70% здоровья. Перезарядка 90 с.
+item.feedback_circuit.name=Цепь обратной связи
+item.feedback_circuit.desc=После выстрела из лука на полной натяжке восстанавливает 6% здоровья.
+item.microgenerator.name=Микрогенератор
+item.microgenerator.desc=Когда здоровье падает до 15%, бьёт током враждебных существ рядом: 40% их здоровья (до 60 ед.), броня не спасает. Перезарядка 60 с.
+item.second_heart.name=Второе сердце
+item.second_heart.desc=Вместо смерти полностью восстанавливает здоровье. Перезарядка 120 с. Пустота и /kill не отменяются.
+item.syn_lungs.name=Синтетические лёгкие
+item.syn_lungs.desc=Бег и прыжки тратят на 20% меньше сытости.
+
+key.ntmcp.circulatory=Активировать имплант кровеносной системы
+ntmcp.circ.triggered=%s: сработал
+ntmcp.circ.cooldown=%s: перезарядка, осталось %s с
